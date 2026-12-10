@@ -1,5 +1,6 @@
 package keiyoushi.source.model
 
+import keiyoushi.source.internal.AppSupport
 import eu.kanade.tachiyomi.source.model.MangasPage as LibMangasPage
 import eu.kanade.tachiyomi.source.model.Page as LibPage
 import eu.kanade.tachiyomi.source.model.SChapter as LibSChapter
@@ -41,6 +42,7 @@ internal fun SChapter.toLib(): LibSChapter = LibSChapter.create().also {
     it.scanlator = scanlator
     it.date_upload = dateUpload
     it.memo = memo
+    if (AppSupport.chapterThumbnail) it.thumbnail = thumbnail?.let { t -> LibSChapter.Thumbnail(t.url, t.aspectRatio) }
 }
 
 internal fun LibSChapter.toCore(): SChapter = SChapter(
@@ -49,6 +51,7 @@ internal fun LibSChapter.toCore(): SChapter = SChapter(
     chapterNumber = chapter_number,
     scanlator = scanlator,
     dateUpload = date_upload,
+    thumbnail = if (AppSupport.chapterThumbnail) thumbnail?.let { SChapter.Thumbnail(it.url, it.aspectRatio) } else null,
     memo = memo,
 )
 
